@@ -30,11 +30,11 @@
   --font-mono: "Spline Sans Mono", ui-monospace, monospace;
 
   --text-display-lg: 52px;
-  --text-display-lg--line-height: 58px;
+  --text-display-lg--line-height: 1.5;
   --text-display-lg--letter-spacing: -1px;
   --text-display-lg--font-weight: 700;
   --text-display-md: 40px;
-  --text-display-md--line-height: 46px;
+  --text-display-md--line-height: 1.45;
   --text-display-md--letter-spacing: -0.75px;
   --text-display-md--font-weight: 700;
   --text-headline-lg: 32px;
@@ -138,20 +138,26 @@
 }
 
 @layer utilities {
-  /* Prefer explicit leading-* on headings; these keep project detail titles readable */
+  /* Instrument Sans bold needs generous leading or descenders collide across lines */
   .text-display-responsive {
     font-family: var(--font-display);
     font-size: 32px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.45;
     letter-spacing: -0.5px;
   }
 
   @media (min-width: 768px) {
     .text-display-responsive {
-      font-size: 52px;
-      line-height: 1.2;
+      font-size: 48px;
+      line-height: 1.5;
       letter-spacing: -1px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .text-display-responsive {
+      font-size: 52px;
     }
   }
 
@@ -159,14 +165,14 @@
     font-family: var(--font-display);
     font-size: 28px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.45;
     letter-spacing: -0.25px;
   }
 
   @media (min-width: 768px) {
     .text-display-md-responsive {
       font-size: 40px;
-      line-height: 1.2;
+      line-height: 1.45;
       letter-spacing: -0.75px;
     }
   }

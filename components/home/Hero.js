@@ -18,7 +18,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.5px] text-balance text-on-primary md:text-display-lg md:leading-[58px] md:tracking-[-1px]">
+          <h1 className="font-display text-[32px] font-bold leading-[1.45] tracking-[-0.5px] text-balance text-on-primary md:text-[48px] md:leading-[1.5] md:tracking-[-1px] lg:text-[52px]">
             <span className="block">Engineering Structures</span>
             <span className="block">Built to Endure</span>
           </h1>

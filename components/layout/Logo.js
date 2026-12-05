@@ -37,6 +37,7 @@ export default function Logo({
   return (
     <Link
       href={href}
+      prefetch
       className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       aria-label={company.name}
     >

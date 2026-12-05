@@ -21,7 +21,7 @@ export default function PageHero({
             </span>
           ) : null}
 
-          <h1 className="font-display text-[32px] font-bold leading-[1.25] tracking-[-0.5px] text-balance text-on-surface md:text-[52px] md:leading-[1.2] md:tracking-[-1px]">
+          <h1 className="font-display text-[32px] font-bold leading-[1.45] tracking-[-0.5px] text-balance text-on-surface md:text-[48px] md:leading-[1.5] md:tracking-[-1px] lg:text-[52px]">
             {title}
           </h1>
 

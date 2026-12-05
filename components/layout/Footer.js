@@ -22,6 +22,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch
                     className="font-body text-body-md text-surface-container-high transition-colors duration-120 hover:text-accent"
                   >
                     {link.label}
@@ -38,6 +39,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch
                     className="font-body text-body-md text-surface-container-high transition-colors duration-120 hover:text-accent"
                   >
                     {link.label}

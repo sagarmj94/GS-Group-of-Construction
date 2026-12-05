@@ -41,7 +41,7 @@ export default function Button({
     }
 
     return (
-      <Link href={href} className={classes} {...props}>
+      <Link href={href} prefetch className={classes} {...props}>
         {children}
       </Link>
     );

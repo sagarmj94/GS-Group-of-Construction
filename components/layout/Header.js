@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { company } from "@/lib/data/company";
 import { throttle } from "@/lib/hooks/useThrottle";
@@ -9,10 +9,18 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/layout/Logo";
 
+const PREFETCH_ROUTES = [
+  ...company.nav.map((item) => item.href),
+  "/quote",
+  "/gallery",
+];
+
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState(null);
 
   useEffect(() => {
     const onScroll = throttle(() => {
@@ -24,8 +32,20 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Warm the App Router cache for primary destinations
+  useEffect(() => {
+    PREFETCH_ROUTES.forEach((href) => {
+      try {
+        router.prefetch(href);
+      } catch {
+        // Ignore prefetch failures (offline / unsupported)
+      }
+    });
+  }, [router]);
+
   useEffect(() => {
     setOpen(false);
+    setPendingHref(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -35,9 +55,23 @@ export default function Header() {
     };
   }, [open]);
 
+  const activePath = pendingHref || pathname;
+
   const isActive = (href) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
+    if (href === "/") return activePath === "/";
+    return activePath.startsWith(href);
+  };
+
+  const onNavIntent = (href) => {
+    if (href === pathname) return;
+    setPendingHref(href);
+    setOpen(false);
+    // Kick prefetch again right before navigation
+    try {
+      router.prefetch(href);
+    } catch {
+      // no-op
+    }
   };
 
   return (
@@ -54,6 +88,9 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch
+              onPointerDown={() => onNavIntent(item.href)}
+              onClick={() => onNavIntent(item.href)}
               className={`font-label text-label-lg transition-colors duration-120 ease-out ${
                 isActive(item.href)
                   ? "text-warning"
@@ -95,6 +132,9 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch
+              onPointerDown={() => onNavIntent(item.href)}
+              onClick={() => onNavIntent(item.href)}
               className={`rounded px-3 py-3 font-label text-label-lg ${
                 isActive(item.href)
                   ? "bg-accent-subtle text-on-accent-subtle"

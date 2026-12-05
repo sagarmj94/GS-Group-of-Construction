@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import StoreProvider from "@/lib/store/provider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/layout/JsonLd";
+import NavigationProgress from "@/components/layout/NavigationProgress";
 import { company, siteUrl } from "@/lib/data/company";
 import "./globals.css";
 
@@ -64,6 +66,9 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen bg-surface font-body text-on-surface antialiased">
         <StoreProvider>
           <div className="flex min-h-screen flex-col">
+            <Suspense fallback={null}>
+              <NavigationProgress />
+            </Suspense>
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
