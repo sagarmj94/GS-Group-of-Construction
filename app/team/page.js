@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { team } from "@/lib/data/team";
 
 export const metadata = {
@@ -13,11 +14,7 @@ export const metadata = {
 export default function TeamPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Leadership & Engineering"
-        title="The Engineers & Builders Behind Every Structure"
-        description="Our senior leadership team combines licensed structural engineering, architectural design, and field supervision across every phase of construction."
-      />
+      <PageHero {...pageHeroes.team} />
 
       <section className="section-pad bg-surface">
         <div className="container-page grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3">

@@ -80,7 +80,7 @@ export default async function ProjectDetailsPage({ params }) {
                 {project.status === "completed" ? "Completed" : "Ongoing"}
               </Badge>
             </div>
-            <h1 className="text-display-responsive text-balance text-on-surface">
+            <h1 className="font-display text-[32px] font-bold leading-[1.25] tracking-[-0.5px] text-balance text-on-surface md:text-[52px] md:leading-[1.2] md:tracking-[-1px]">
               {project.title}
             </h1>
             <p className="font-body text-body-lg text-on-surface-variant">

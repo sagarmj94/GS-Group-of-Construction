@@ -16,11 +16,7 @@ export default function CtaBand() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button href="/quote">Get a Quote</Button>
-            <Button
-              href="/contact"
-              variant="outline"
-              className="border-surface/40 text-on-primary hover:bg-primary/80"
-            >
+            <Button href="/contact" variant="outlineDark">
               Contact Us
             </Button>
           </div>

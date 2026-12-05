@@ -2,6 +2,7 @@ import QuoteForm from "@/components/quote/QuoteForm";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 
 export const metadata = {
   title: "Request a Quote",
@@ -19,11 +20,7 @@ const nextSteps = [
 export default function QuotePage() {
   return (
     <>
-      <PageHero
-        eyebrow="Pre-Construction"
-        title="Request a Quote"
-        description="Receive a preliminary scope & cost estimate within 48 hours."
-      />
+      <PageHero {...pageHeroes.quote} />
 
       <section className="section-pad bg-surface">
         <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12">

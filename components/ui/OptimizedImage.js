@@ -36,7 +36,6 @@ export default function OptimizedImage({
         loading={priority ? "eager" : "lazy"}
         unoptimized={isSvg}
         onLoad={() => setLoaded(true)}
-        onLoadingComplete={() => setLoaded(true)}
         className={`object-cover transition-opacity duration-220 ease-[cubic-bezier(0.2,0,0,1)] ${loaded ? "opacity-100" : "opacity-0"} ${fill ? "absolute inset-0 h-full w-full" : ""}`}
       />
     </div>

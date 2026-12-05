@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { deliveryPhases, services } from "@/lib/data/services";
 
 export const metadata = {
@@ -15,11 +16,7 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Construction Capabilities"
-        title="End-to-End Engineering & Construction Services"
-        description="From pre-construction feasibility and structural design-build to turnkey general contracting and civil infrastructure, every discipline is led by licensed engineers."
-      />
+      <PageHero {...pageHeroes.services} />
 
       <section className="section-pad bg-surface">
         <div className="container-page grid grid-cols-1 gap-gutter-lg md:grid-cols-2 xl:grid-cols-3">

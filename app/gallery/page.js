@@ -1,5 +1,6 @@
 import GalleryGrid from "@/components/projects/GalleryGrid";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { getGalleryItems } from "@/lib/data/projects";
 
 export const metadata = {
@@ -14,11 +15,7 @@ export default function GalleryPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Visual Archive"
-        title="Project Gallery"
-        description="Browse site photography from active and completed commissions across our regional portfolio."
-      />
+      <PageHero {...pageHeroes.gallery} />
       <section className="section-pad bg-surface">
         <div className="container-page">
           <GalleryGrid items={items} />

@@ -1,6 +1,7 @@
 import ProjectFilters from "@/components/projects/ProjectFilters";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { projects } from "@/lib/data/projects";
 
 export const metadata = {
@@ -19,11 +20,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Project Portfolio"
-        title="Selected Commercial, Residential & Civil Works"
-        description="Explore our active job sites and completed structural commissions across Texas, Colorado, and the Pacific Northwest."
-      />
+      <PageHero {...pageHeroes.projects} />
 
       <section className="section-pad bg-surface">
         <div className="container-page flex flex-col gap-10">

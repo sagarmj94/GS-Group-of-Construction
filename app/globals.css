@@ -3,10 +3,10 @@
 @theme inline {
   --color-primary: #252525;
   --color-on-primary: #ffffff;
-  --color-accent: #e87524;
-  --color-on-accent: #1b1c1c;
-  --color-accent-subtle: #ffede5;
-  --color-on-accent-subtle: #532200;
+  --color-accent: #0078d4;
+  --color-on-accent: #ffffff;
+  --color-accent-subtle: #e5f2fc;
+  --color-on-accent-subtle: #003a6b;
   --color-surface: #ffffff;
   --color-on-surface: #252525;
   --color-surface-container-low: #f7f7f7;
@@ -17,17 +17,17 @@
   --color-outline-variant: #e0e3e3;
   --color-success: #1b7a43;
   --color-on-success: #ffffff;
-  --color-warning: #9a4600;
+  --color-warning: #005a9e;
   --color-on-warning: #ffffff;
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
 
-  --font-display: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-title: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-label: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-spline-sans-mono), ui-monospace, monospace;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
 
   --text-display-lg: 52px;
   --text-display-lg--line-height: 58px;
@@ -138,12 +138,37 @@
 }
 
 @layer utilities {
+  /* Prefer explicit leading-* on headings; these keep project detail titles readable */
   .text-display-responsive {
-    @apply font-display text-[32px] leading-[38px] tracking-[-0.5px] font-bold md:text-display-lg;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  @media (min-width: 768px) {
+    .text-display-responsive {
+      font-size: 52px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
   }
 
   .text-display-md-responsive {
-    @apply font-display text-[28px] leading-[34px] tracking-[-0.25px] font-bold md:text-display-md;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.25px;
+  }
+
+  @media (min-width: 768px) {
+    .text-display-md-responsive {
+      font-size: 40px;
+      line-height: 1.2;
+      letter-spacing: -0.75px;
+    }
   }
 
   .container-page {

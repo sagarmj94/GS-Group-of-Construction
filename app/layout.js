@@ -1,31 +1,9 @@
-import { Instrument_Sans, Manrope, Spline_Sans_Mono } from "next/font/google";
 import StoreProvider from "@/lib/store/provider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/layout/JsonLd";
 import { company, siteUrl } from "@/lib/data/company";
 import "./globals.css";
-
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const splineMono = Spline_Sans_Mono({
-  variable: "--font-spline-sans-mono",
-  subsets: ["latin"],
-  weight: ["500"],
-  display: "swap",
-});
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -76,17 +54,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* Material Symbols used for brand icons across the design system */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Manrope:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
         />
         <JsonLd />
       </head>
-      <body
-        className={`${instrumentSans.variable} ${manrope.variable} ${splineMono.variable} min-h-screen bg-surface font-body text-on-surface antialiased`}
-      >
+      <body className="min-h-screen bg-surface font-body text-on-surface antialiased">
         <StoreProvider>
           <div className="flex min-h-screen flex-col">
             <Header />

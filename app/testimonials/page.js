@@ -2,6 +2,7 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import PageHero from "@/components/ui/PageHero";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { testimonials } from "@/lib/data/testimonials";
 
 export const metadata = {
@@ -14,11 +15,7 @@ export const metadata = {
 export default function TestimonialsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Client Reviews"
-        title="Verified Feedback From Our Clients"
-        description="Real outcomes from commercial developers, municipal agencies, and residential homeowners who built with GS Group."
-      >
+      <PageHero {...pageHeroes.testimonials}>
         <p className="font-label text-label-md text-on-surface-variant">
           Based on 140+ project audits
         </p>

@@ -1,8 +1,8 @@
-import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import PageHero from "@/components/ui/PageHero";
 import { company } from "@/lib/data/company";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 import { founder } from "@/lib/data/team";
 
 export const metadata = {
@@ -15,18 +15,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About GS Group of Construction"
-        title="Built on Structural Integrity Since 2002"
-        description="GS Group of Construction is a licensed general contracting, architecture, and civil infrastructure firm headquartered in Austin, Texas."
-      >
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Button href="/team">Meet Our Leadership</Button>
-          <Button href="/quote" variant="secondary">
-            View Credentials
-          </Button>
-        </div>
-      </PageHero>
+      <PageHero {...pageHeroes.about} />
 
       <section className="section-pad bg-surface">
         <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12">

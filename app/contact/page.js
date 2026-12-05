@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import { company } from "@/lib/data/company";
+import { pageHeroes } from "@/lib/data/pageHeroes";
 
 export const metadata = {
   title: "Contact Us",
@@ -39,11 +40,7 @@ const contactItems = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Talk With Our Pre-Construction Team"
-        description="Reach headquarters for estimates, schedule a consultation, or message us on WhatsApp for faster field coordination."
-      />
+      <PageHero {...pageHeroes.contact} />
 
       <section className="section-pad bg-surface">
         <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12">
